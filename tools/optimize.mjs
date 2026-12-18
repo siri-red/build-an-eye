@@ -1,9 +1,5 @@
-// Run in Node 22.13+ from the repo root. Only module initialization needs browser shims.
-import { readFile } from 'node:fs/promises';
+// Run in Node 22.13+ from the repo root.
 import assert from 'node:assert/strict';
-const originalFetch = globalThis.fetch;
-globalThis.fetch = async url => ({ ok: true, text: () => readFile(url, 'utf8') });
-globalThis.document = { createElement: () => ({}) };
 const { controlsFor } = await import('../ui/controls.js');
 const { score, gradeFor } = await import('../engine/scoring.js');
 const { BUDGET, TYPES, fresh, cost } = await import('../engine/simulation.js');
@@ -11,8 +7,6 @@ const animals = {};
 for (const name of ['cat', 'falcon', 'dragonfly', 'dragonfish']) {
   animals[name] = (await import('../animals/' + name + '.js')).default;
 }
-delete globalThis.document;
-globalThis.fetch = originalFetch;
 
 function enumerate(type, visit) {
   const build = fresh(type);

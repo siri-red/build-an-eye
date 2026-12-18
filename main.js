@@ -6,27 +6,15 @@ import dragon from './animals/dragonfish.js';
 import falcon from './animals/falcon.js';
 import { fresh, TYPES, COLS, cost, BUDGET, DENSITY_MAX, RECEPTOR_MAX } from './engine/simulation.js';
 import { render, layers } from './engine/rendering.js';
-import { bindControls, sync, controlsFor } from './ui/controls.js';
+import { bindControls, sync } from './ui/controls.js';
 import { score, gradeFor } from './engine/scoring.js';
 import { showResults, outcomeMark } from './ui/results.js';
+import { restoreDesign } from './engine/design.js';
+import { record } from './engine/analytics.js';
 import { createProgress } from './engine/progress.js';
 
 const ANIMALS = { cat, falcon, dragonfly, dragon };
 const KEYS = Object.keys(ANIMALS);
-// Rebuild only currently supported controls from browser storage.
-function restoreDesign(draft) {
-  if (!draft || !Object.hasOwn(TYPES, draft.type)) return null;
-  const design = fresh(draft.type);
-  for (const control of controlsFor(draft.type)) {
-    if (control.locked) continue;
-    const value = draft[control.k];
-    if (control.kind === 'range') {
-      if (!Number.isInteger(value) || value < 0 || value > control.max) return null;
-    } else if (!control.opts.some(option => option.v === value)) return null;
-    design[control.k] = value;
-  }
-  return cost(design) <= BUDGET ? design : null;
-}
 const progress = createProgress(KEYS, restoreDesign);
 const $ = id => document.getElementById(id);
 let cur = 'cat',
@@ -34,6 +22,7 @@ let cur = 'cat',
   mode = 'eye',
   queued = false;
 let drafts = {};
+let previewing = false;
 function queue() {
   if (queued) return;
   queued = true;
@@ -43,6 +32,7 @@ function queue() {
   });
 }
 function update(next) {
+  previewing = false;
   build = next;
   drafts[build.type] = build;
   progress.edit(cur, build, drafts);
@@ -55,6 +45,7 @@ bindControls(() => build, update, type => {
   if (type !== build.type) update(drafts[type] ?? fresh(type));
 });
 function resetRound() {
+  previewing = false;
   drafts = {};
   build = fresh();
   mode = 'eye';
@@ -65,6 +56,7 @@ function resetRound() {
 
 $('test').onclick = () => {
   drafts[build.type] = build;
+  if (!previewing) record({ animal: cur, design: build });
   progress.grade(cur, build, drafts);
   showResults(ANIMALS[cur], build, progress.surveyReady);
   save();
@@ -73,6 +65,7 @@ $('tryreal').onclick = () => {
   mode = 'eye';
   syncMode();
   // Preview the answer without replacing the player's draft.
+  previewing = true;
   build = { ...ANIMALS[cur].real };
   sync(build, ANIMALS[cur]);
   queue();
@@ -157,6 +150,7 @@ survey.answers.forEach((answer, index) => {
   const letter = 'ABCD'[index];
   choice.innerHTML = `<b>${letter}:</b> <span>${inline(answer)}</span>`;
   choice.onclick = () => {
+    if (progress.action !== 'replay') record({ answer: letter });
     progress.finish();
     $('surveyFeedback').innerHTML = inline(letter === 'D' ? survey.correct : survey.incorrect);
     $('surveyFeedback').hidden = false;

@@ -52,8 +52,7 @@ const mk = (w = W, h = H) => {
   c.height = h;
   return c;
 };
-const work = mk(),
-  small = mk();
+let work, small;
 function pixels(d, p) {
   const {
     cls,
@@ -164,6 +163,8 @@ function fovMask(o, pos) {
   }
 }
 export function render(view, A, build, mode) {
+  work ??= mk();
+  small ??= mk();
   const s = stats(build, A.L, A.optics),
     lay = layers(A),
     real = mode === 'real';

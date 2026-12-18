@@ -1,8 +1,15 @@
 // Each level-two heading names a field. Numeric path segments identify list items.
 async function load(name) {
-  const response = await fetch(new URL('../copy/' + name + '.md', import.meta.url));
-  if (!response.ok) throw new Error(name + '.md: ' + response.status);
-  const source = (await response.text()).replace(/\r\n?/g, '\n');
+  const url = new URL('../copy/' + name + '.md', import.meta.url);
+  let text;
+  if (url.protocol === 'file:' && typeof window === 'undefined') {
+    text = await (await import('node:fs/promises')).readFile(url, 'utf8');
+  } else {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(name + '.md: ' + response.status);
+    text = await response.text();
+  }
+  const source = text.replace(/\r\n?/g, '\n');
   const fields = Object.create(null);
   const sections = source.split(/^##[ \t]+(.+)$/m);
   for (let i = 1; i < sections.length; i += 2) {
