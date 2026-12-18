@@ -53,7 +53,7 @@ test('private database and write-only HTTP endpoint', async t => {
   assert.equal(store.report().survey[1].responses,1);
 });
 
-test('game handlers send attempts and one survey per run', async t => {
+test('game records attempts and opens the external survey from home and results', async t => {
   const store = openStore(':memory:');
   const server = gameServer(store);
   await new Promise((resolve,reject) => server.once('error',reject).listen(0,'127.0.0.1',resolve));
@@ -95,12 +95,27 @@ test('game handlers send attempts and one survey per run', async t => {
     nodes.tryreal.onclick();
     nodes.test.onclick();
   }
-  location.hash = '#survey';
+  const opened = [];
+  window.open = (...args) => opened.push(args);
+  const form = ['https://docs.google.com/forms/d/e/1FAIpQLSf57ESzdJT2dAnwW_cvDoVvxnc9bRAiYUG6IEFMnCtfti6Qbw/viewform', '_blank', 'noopener,noreferrer'];
+  nodes.back.onclick();
   events.hashchange();
-  nodes.answers.children[3].onclick();
-  nodes.answers.children[0].onclick();
-  assert.equal(requests.length, 5);
+  assert.equal(nodes.start.innerHTML, 'Take exit survey');
+  nodes.start.onclick();
+  assert.deepEqual(opened, [form]);
+  assert.equal(nodes.start.innerHTML, 'Play again');
+
+  location.hash = '#dragon';
+  events.hashchange();
+  nodes.next.onclick();
+  assert.deepEqual(opened, [form, form]);
+  assert.equal(location.hash, '');
+  events.hashchange();
+  assert.equal(nodes.home.hidden, false);
+  assert.equal(nodes.play.hidden, true);
+  assert.equal(nodes.start.innerHTML, 'Play again');
+  assert.equal(requests.length, 4);
   for (const response of await Promise.all(requests)) assert.equal(response.status,204);
   assert.deepEqual(store.report().animals.map(row => row.attempts), [1,1,1,1]);
-  assert.deepEqual(store.report().survey.map(row => row.responses), [0,0,0,1]);
+  assert.deepEqual(store.report().survey.map(row => row.responses), [0,0,0,0]);
 });

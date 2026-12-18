@@ -1,5 +1,5 @@
 import { inline, blocks, plain } from './ui/markdown.js';
-import { home, survey, ui } from './ui/copy.js';
+import { home, ui } from './ui/copy.js';
 import cat from './animals/cat.js';
 import dragonfly from './animals/dragonfly.js';
 import dragon from './animals/dragonfish.js';
@@ -80,12 +80,24 @@ $('retry').onclick = () => {
   scrollTo(0, 0);
   save();
 };
-$('next').onclick = () => {
-  location.hash = progress.next;
-};
+const surveyUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSf57ESzdJT2dAnwW_cvDoVvxnc9bRAiYUG6IEFMnCtfti6Qbw/viewform';
+
+function navigate(destination) {
+  if (destination !== 'survey') {
+    location.hash = destination;
+    return;
+  }
+  window.open(surveyUrl, '_blank', 'noopener,noreferrer');
+  // The form is external, so opening it ends the run without tracking answers.
+  progress.finish();
+  if (location.hash) location.hash = '';
+  else show();
+}
+
+$('next').onclick = () => navigate(progress.next);
 $('start').onclick = () => {
   if (progress.action === 'replay') progress.restart();
-  location.hash = progress.destination;
+  navigate(progress.destination);
 };
 
 /* ---------- home ---------- */
@@ -141,33 +153,12 @@ $('viewmode').addEventListener('click', e => {
 function syncMode() {
   $('viewmode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === mode));
 }
-/* ---------- exit survey ---------- */
-$('surveyBack').innerHTML = inline(ui.back);
-$('surveyTitle').innerHTML = inline(survey.title);
-$('question').innerHTML = inline(survey.question);
-survey.answers.forEach((answer, index) => {
-  const choice = document.createElement('button');
-  const letter = 'ABCD'[index];
-  choice.innerHTML = `<b>${letter}:</b> <span>${inline(answer)}</span>`;
-  choice.onclick = () => {
-    if (progress.action !== 'replay') record({ answer: letter });
-    progress.finish();
-    $('surveyFeedback').innerHTML = inline(letter === 'D' ? survey.correct : survey.incorrect);
-    $('surveyFeedback').hidden = false;
-    location.hash = '';
-  };
-  $('answers').append(choice);
-});
-
 /* ---------- screens ---------- */
 function show() {
   const h = location.hash.slice(1);
   const playing = KEYS.includes(h);
-  const surveying = h === 'survey' && progress.surveyReady;
-  $('home').hidden = playing || surveying;
+  $('home').hidden = playing;
   $('play').hidden = !playing;
-  $('survey').hidden = !surveying;
-  if (playing || surveying) $('surveyFeedback').hidden = true;
 
   if (playing) {
     resetRound();
@@ -185,16 +176,13 @@ function show() {
     queue();
   } else {
     resetRound();
-    if (surveying) $('question').focus({preventScroll: true});
-    else {
-      renderCards();
-      $('start').innerHTML = inline(home[progress.action]);
-    }
+    renderCards();
+    $('start').innerHTML = inline(home[progress.action]);
   }
   scrollTo(0, 0);
   save();
 }
-$('back').onclick = $('surveyBack').onclick = () => {
+$('back').onclick = () => {
   location.hash = '';
 };
 addEventListener('hashchange', show);

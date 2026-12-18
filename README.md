@@ -2,7 +2,7 @@
 
 An educational web game about how eyes are adapted to the places animals live. The player picks an animal, lands in its habitat, spends 45 tokens designing an eye, and sees the habitat redrawn through that eye. Then they test the design, get a score with a tip, and compare it with the real animal's eye.
 
-The game uses native JavaScript modules and Canvas. No install or build step is needed. With Node 22.13+ run `node server/start.mjs` and open [the game](http://127.0.0.1:8049/). Opening the HTML directly can block module loading. Only the optional Google Fonts need internet access.
+The game uses native JavaScript modules and Canvas. No install or build step is needed. With Node 22.13+ run `node server/start.mjs` and open [the game](http://127.0.0.1:8049/). Opening the HTML directly can block module loading. The external exit survey requires internet access.
 
 ---
 
@@ -12,7 +12,7 @@ Run `node server/start.mjs --report` on the database host for a JSON summary. Ru
 
 - Each player test counts as one attempt, including retries. Restoring a saved result and testing an unchanged answer preview are excluded. Counts measure attempts, not unique people.
 - SQLite stores grouped counts by animal (`dragon` means dragonfish), eye type, score, tokens, pass and prey detection in `results`. The `animal_stats` view reports weighted averages, passes, prey spotted and perfect scores. The server validates the design and recalculates the result before discarding the submitted design.
-- The `survey` table counts each letter A through D. D is currently correct. The game sends the first choice per completed run. No identifier links survey responses to game results. Archive the database before changing the question or scoring if you want separate cohorts.
+- Google Forms collects survey responses. The local `survey` table retains historical answers only.
 - Each submission has a random retry ID. Receipts contain only that ID and the UTC date. Writes purge receipts older than yesterday. The client retries transient failures twice while open. Offline or interrupted submissions may be lost. The application stores no player IDs, IP addresses or names.
 - The default file is `.data/game.sqlite`, ignored by Git. Back it up using SQLite's backup feature or stop the server before copying. Keep it outside any public static directory. Do not expose the repository through a generic file server.
 - Static-only hosting runs the game without collection. For shared collection, run one Node service behind HTTPS with a persistent writable disk, set `EYE_DB` to a private absolute path on that disk and configure `HOST` and `PORT` for the host. The report is available from the command line only. The public submission endpoint accepts anonymous events. Apply rate limits at the proxy before public deployment. A client can fabricate submissions, so treat totals as informal gameplay statistics.
@@ -30,9 +30,9 @@ Run `node server/start.mjs --report` on the database host for a JSON summary. Ru
    - A tip about the weakest factor.
    - A card about the real animal's eye: its settings, its token cost and score, and facts about it.
    - Any grade counts as an attempt. Retry resets the current animal’s drafts and keeps the last grade until the next submission. Next animal goes to the next unattempted level, wrapping around for out-of-order play.
-4. **Exit survey** — After all four animals have been tested, regardless of pass or fail, the results button links to `#survey` and the home button reads Take exit survey. Choosing an answer returns home with feedback. Play again clears progress and starts the cat level.
+4. **Exit survey** — After all four animals have been tested, regardless of pass or fail, both survey buttons open Google Forms in a new tab and leave the game on the home screen with Play again available. Play again clears progress and starts the cat level.
 
-`engine/progress.js` stores the current and attempted level IDs, each animal’s active eye type, drafts, most recent submitted design and a survey completion flag in browser local storage under `build-an-eye.progress.v1`. Local progress omits the survey answer and correctness. The database server counts survey answers separately. Older saves keep their attempt history, but need a new submission to display a grade if the old version saved no design. If storage is unavailable, progress lasts until the page reloads.
+`engine/progress.js` stores the current and attempted level IDs, each animal’s active eye type, drafts, most recent submitted design and a survey launch flag in browser local storage under `build-an-eye.progress.v1`. Local progress omits the survey answer and correctness. Older saves keep their attempt history, but need a new submission to display a grade if the old version saved no design. If storage is unavailable, progress lasts until the page reloads.
 
 Changing any control hides the results, because the design has changed and needs testing again.
 
