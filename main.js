@@ -118,7 +118,7 @@ function renderCards() {
   $('cards').innerHTML = KEYS.map(key => {
     const animal = ANIMALS[key];
     const submitted = progress.submission(key);
-    const outcome = submitted && gradeFor(score(animal, submitted).total).outcome;
+    const outcome = submitted && gradeFor(score(animal, submitted)).outcome;
     return `<button class="card" data-a="${key}"${outcome ? ` data-outcome="${outcome}"` : ''}>
       <canvas width="400" height="240" data-s="${key}"></canvas>
       ${outcome ? outcomeMark(outcome) : ''}

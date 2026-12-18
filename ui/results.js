@@ -4,10 +4,24 @@ import { cost } from '../engine/simulation.js';
 const $ = id => document.getElementById(id);
 import { score, gradeFor } from '../engine/scoring.js';
 import { controlsFor } from './controls.js';
-function tip(factor, stats, build) {
+function tip(factor, stats, build, animal) {
   const { type } = build;
+  if (factor === 'zones' && stats.dorsalAperture) {
+    return stats.A < animal.need.A ? tips.compoundSharp : tips.facets;
+  }
   if (factor === 'red' && !build.bio) return tips.bio;
+  if (factor === 'red' && stats.searchlight) return tips.specializedRed;
+  if (stats.shadowExposure != null) {
+    if (factor === 'sharp' && build.tap) return tips.reflection;
+    if (factor === 'bright' && stats.E > 3 && type === 'camera') return tips.sun;
+  }
+  if (factor === 'bright' && animal.w.red) return tips.deep;
+  if (stats.twilightExposure != null) {
+    if (factor === 'color') return tips.dichromacy;
+    if (factor === 'twilight' && stats.E < .7) return tips.moonlight;
+  }
   if (factor === 'bright') {
+    if (stats.twilightExposure != null) return tips.moonlight;
     const dim = stats.E < .7;
     if (type === 'camera') return dim ? tips.cameraDim : tips.cameraBright;
     return dim ? tips.dim : tips.bright;
@@ -56,8 +70,8 @@ export function showResults(A, build, last, restored = false) {
   const r = score(A, build),
     R = A.real,
     rs = score(A, R).total;
-  const { index, outcome } = gradeFor(r.total);
-  const worst = r.rows.filter(x => x[1] < .95).sort((a, b) => (1 - b[1]) * A.w[b[0]] - (1 - a[1]) * A.w[a[0]])[0];
+  const { index, outcome } = gradeFor(r);
+  const worst = r.rows.filter(x => x[1] < 1).sort((a, b) => (1 - b[1]) * A.w[b[0]] - (1 - a[1]) * A.w[a[0]])[0];
   const list = answerRows(A);
   $('result').innerHTML = `
   <div class="box" data-outcome="${outcome}">
@@ -65,9 +79,9 @@ export function showResults(A, build, last, restored = false) {
     <div class="outcome-label">${restored ? inline(results.lastSubmission) + ' · ' : ''}${inline(results[outcome])}</div>
     <div class="score"><b>${r.total}</b><span>${inline(results.outOf)}</span></div>
     <h3>${inline(grades[index])}</h3>
-    <p><b>${inline(A.spot(r.s) ? A.yes : A.no)}</b></p>
+    <p><b>${inline(r.missed ? A.no : A.yes)}</b></p>
     <div class="rows">${r.rows.map(([k, v]) => `<div class="row"><span>${inline(LABELS[k])}</span><div class="t"><i style="width:${Math.round(v * 100)}%"></i></div><span>${Math.round(v * 100)}%</span></div>`).join('')}</div>
-    <div class="tip">${blocks(worst ? tip(worst[0], r.s, build) : tips.perfect)}</div>
+    <div class="tip">${blocks(worst ? tip(worst[0], r.s, build, A) : tips.perfect)}</div>
   </div>
   <div class="box real">
     <h3>${inline(results.heading(A.name.toLowerCase()))}</h3>

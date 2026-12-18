@@ -31,8 +31,8 @@ Changing any control hides the results, because the design has changed and needs
 
 | Key (URL hash) | Animal | Habitat | Light level `L` | Target to find |
 |---|---|---|---|---|
-| `cat` | Domestic cat | Backyard at night | 0.12 | Mouse hiding by the fence |
-| `falcon` | Peregrine falcon | High above farmland | 1.0 | Tiny pigeon far below |
+| `cat` | Domestic cat | Backyard at night | 0.0457 | Mouse hiding by the fence |
+| `falcon` | Peregrine falcon | High above farmland | 2.44 | Tiny pigeon far below |
 | `dragonfly` | Dragonfly | Sunny pond | 1.0 | Gnats, some at the far edges of the view |
 | `dragon` | Stoplight loosejaw dragonfish | Deep sea | 0.05 | Shrimp visible only in its red searchlight |
 
@@ -107,7 +107,7 @@ What sharpness looks like:
 - Tetrachromacy and "5 or more" increase saturation and reveal a hidden **ultraviolet layer** in violet (UV patterns on the falcon's pigeon and on the dragonfly's lily flowers).
 - Rod-heavy eyes and dark scenes reduce saturation.
 
-**Red light (dragonfish):** The red searchlight requires bioluminescence plus either two or more pigment classes or an all-rod eye with a tapetum. With no color vision the beam reveals the shrimp in grayscale.
+**Red light (dragonfish):** The red searchlight requires bioluminescence plus either cones with two or more pigment classes or an all-rod eye with a tapetum. With no color vision the beam reveals the shrimp in grayscale.
 
 **Eye position**
 - Facing forward narrows the view, with black edges at the sides, but gives more depth vision.
@@ -120,12 +120,32 @@ What sharpness looks like:
 
 ## Scoring
 
+### Cat tuning
+
+The cat preview shows moonlight with the pupil fully open. An additional dusk test uses 34 times the moonlight level and allows constriction according to aperture variability. In this game model, each receptor beyond 15 contributes a quarter of the usual additional light capture. This represents limited collecting area. Night brightness quality is cubed to emphasize low-light performance. Color credit requires two effective classes. The dusk factor rewards keeping exposure within 0.7–3. These are tuning choices for the game.
+
+Run `node tools/optimize.mjs cat` to check the full cat design space. The optimizer asserts that every score of at least 95 spots the mouse and matches the reference type, switches, mix and color count. Perfect scores also have to stay within one step of each reference slider.
+
+### Dragonfly tuning
+
+A compound eye with multizonality earns credit for specialized upper and lower zones. The score uses the lower of upper-facet aperture relative to 0.72 and sharpness relative to 0.30, capped at full credit. Both are game tuning targets. Color carries 0.45 of the 1.45 total weight and zones carry 0.30. Run `node tools/optimize.mjs dragonfly` to verify the unique optimum and check all scores of 95 or higher.
+
+### Falcon and dragonfish tuning
+
+The falcon preview uses sunlight at 2.44. The shadow test uses 0.101 at full aperture. Shadow credit is the cube of exposure divided by 0.7, capped at full credit. A reflective layer reduces sharpness by 25% in this level.
+
+The dragonfish uses full aperture, a receptor crowding threshold of 12.5, and a 0.58 exponent on the aperture factor for diminishing returns. Its brightness quality is cubed. An all-rod eye with a tapetum and no conventional color classes earns full credit for detecting its own beam.
+
+These values are game balance parameters. Run `node tools/optimize.mjs` to check all four levels.
+
+### Shared scoring rules
+
 The `score()` function computes factors from 0 to 1 and weights them differently for each animal (the `w` field in `ANIMALS`):
 
 - **bright:** 1 if exposure is in the good range, falling off on either side.
 - **sharp:** sharpness divided by the sharpness the animal needs (`need.A`).
 - **color:** color classes divided by what the animal needs (`need.col`).
-- **red:** dragonfish only. 1 if the searchlight is on and the player can see red light. In other habitats bioluminescence only affects the budget.
+- **red:** dragonfish only. Full credit requires a working searchlight and zero selected color classes. Other working searchlights receive 70% credit. In other habitats bioluminescence only affects the budget.
 - **view:** how close eye position is to the animal's ideal (`need.pos`).
 
 The score is the weighted average of these factors on a 100-point scale. The 45-token budget limits the design. Unspent tokens have no effect on the score.
@@ -139,7 +159,7 @@ Grades:
 | 40 to 64 | "Struggling" | Fail |
 | Below 40 | "Wouldn't last a day" | Fail |
 
-The yes/no message about finding the target comes from each animal's `spot()` rule.
+For all four animals, missing prey overrides a passing score and gives a failing grade. The yes/no message about finding the target comes from each animal's `spot()` rule.
 
 The real animals' settings, which are also the "See through the real eye" presets:
 
@@ -221,3 +241,7 @@ The camera ratio uses `{rods} {cones}` to combine the two separate descriptions 
   - A teacher or answer page.
   - Sound.
   - Saving designs.
+
+## Scoring analysis
+
+Run `node tools/optimize.mjs > report.json` with Node 22.13 or newer to enumerate affordable settings and compare them with the [scoring baseline](SCORING.md). The script uses the game's controls, costs, simulation and scoring functions. It runs locally without dependencies or a browser.

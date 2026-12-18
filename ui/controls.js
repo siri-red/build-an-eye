@@ -172,10 +172,10 @@ export function sync(build, animal) {
       });
     }
   }
-  const s = stats(build, animal.L);
+  const s = stats(build, animal.L, animal.optics);
   const light = readout.light[s.E < .35 ? 0 : s.E < .7 ? 1 : s.E <= 3 ? 2 : 3];
   const sharp = readout.sharp[s.A >= .85 ? 0 : s.A >= .5 ? 1 : s.A >= .25 ? 2 : 3];
-  const col = readout.colors[s.cls - 1] + ((s.pig >= 2 || (animal.w.red && s.searchlight)) && s.cls === 1 ? ' ' + readout.red : '');
+  const col = readout.colors[s.cls - 1] + (animal.w.red && s.searchlight && s.cls === 1 ? ' ' + readout.red : '');
   const values = [light, sharp, col, readout.view(Math.min(360, s.fov), s.bino)];
   $('readout').innerHTML = readout.headings.map((label, i) =>
     `<div class="ro"><span>${inline(label)}</span><b>${inline(values[i])}</b></div>`).join('');

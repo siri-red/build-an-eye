@@ -4,6 +4,58 @@
 
 Light level
 
+## LABELS.twilight
+
+Glare control at dusk
+
+## tips.twilight
+
+Increase aperture variability so the pupil can narrow at dusk while still opening wide at night.
+
+## tips.dichromacy
+
+Keep some cones alongside the rods and select at least two color classes.
+
+## tips.moonlight
+
+Try a wider aperture, more rods, longer rods or a tapetum to collect more moonlight.
+
+## LABELS.zones
+
+Upper and lower eye zones
+
+## tips.zones
+
+Choose a compound eye with multizonality. Its upper facets help track prey against the sky while the lower zone watches the pond.
+
+## tips.facets
+
+Widen the facets with the aperture slider so the upper zone can collect more light.
+
+## LABELS.shadow
+
+Light capture in shadow
+
+## tips.shadow
+
+The pigeon disappears into shadow. Try a wider aperture or more rods, while keeping enough cones to resolve fine detail.
+
+## tips.sun
+
+Narrow the pupil in bright sun by increasing aperture variability. This preserves a wide opening for the shaded fields.
+
+## tips.reflection
+
+In this level a reflective layer trades detail for light. Try removing it to sharpen the pigeon’s outline.
+
+## tips.deep
+
+Collect more light with a wide aperture, long rods and a reflective layer. The pupil is already fully open in the deep sea.
+
+## tips.specializedRed
+
+For full searchlight credit, use only rods, add a tapetum and set color vision to None.
+
 ## LABELS.sharp
 
 Sharpness
@@ -106,7 +158,7 @@ This animal needs more color channels to pick out what matters here.
 
 ## tips.red
 
-Try an all-rod eye with a reflective tapetum or add a second visual pigment to detect the red beam.
+Try an all-rod eye with a reflective tapetum. An eye with cones and at least two pigment classes can also detect the beam for partial credit.
 
 ## tips.view
 

@@ -2,12 +2,14 @@ import { falcon as copy } from '../ui/copy.js';
 import { W, rng, circ, ell, glow, vgrad } from '../engine/rendering.js';
 export default {
   ...copy,
-  L: 1,
+  L: 2.44,
+  optics: { shadowLight: .101, reflectedDetail: .75 },
   draw,
   w: {
     sharp: .4,
-    bright: .2,
-    color: .2,
+    bright: .3,
+    shadow: .35,
+    color: .35,
     view: .1
   },
   need: {

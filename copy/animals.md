@@ -14,7 +14,7 @@ A backyard by moonlight
 
 ## cat.intro
 
-Night has fallen over the backyard. Somewhere by the fence, a mouse is creeping through the grass. Design an eye that can find it by moonlight.
+Night has fallen over the backyard. Somewhere by the fence, a mouse is creeping through the grass. Design an eye that can find it by moonlight. To pass, you must spot the mouse. For full marks, the pupil must also narrow enough to prevent glare at dusk.
 
 ## cat.yes
 
@@ -42,7 +42,7 @@ The deep sea, 1,000 m down
 
 ## dragonfish.intro
 
-No sunlight reaches this deep. The only light comes from glowing animals, mostly blue. Your dragonfish has a secret: an organ under its eye that shines a red searchlight. Can your eye see what that beam lights up?
+No sunlight reaches this deep. The only light comes from glowing animals, mostly blue. Your dragonfish has a secret: an organ under its eye that shines a red searchlight. Spot the shrimp to pass. For full marks, detect the beam with rods and a reflective layer, without relying on conventional color vision.
 
 ## dragonfish.yes
 
@@ -70,7 +70,7 @@ A sunny pond
 
 ## dragonfly.intro
 
-It’s a bright summer afternoon over the pond. Gnats and flies are darting around, some right at the edges of your view. A dragonfly catches its prey in midair, so it needs to see in almost every direction at once.
+It’s a bright summer afternoon over the pond. Gnats and flies are darting around, some right at the edges of your view. A dragonfly catches its prey in midair, so it needs to see in almost every direction at once. Spot the gnats to pass. For full marks, give the eye specialized zones for watching the sky and the pond, and a wide range of color vision.
 
 ## dragonfly.yes
 
@@ -98,7 +98,7 @@ High above farmland
 
 ## falcon.intro
 
-You’re circling high above the fields in blazing sun. Far below, a pigeon is flying. Spot it, then judge the distance for a dive at over 300 km/h.
+You’re circling high above the fields in blazing sun. Far below, a pigeon is flying. Spot it to pass, then judge the distance for a dive at over 300 km/h. For full marks, keep the pigeon in view as it crosses from sunlight into shadow.
 
 ## falcon.yes
 

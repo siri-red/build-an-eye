@@ -7,11 +7,13 @@ export default {
   w: {
     bright: .25,
     sharp: .2,
-    color: .2,
+    color: .45,
+    zones: .3,
     view: .25
   },
   need: {
     A: .3,
+    dorsalAperture: .72,
     col: 5,
     pos: 10
   },

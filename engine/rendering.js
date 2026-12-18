@@ -164,7 +164,7 @@ function fovMask(o, pos) {
   }
 }
 export function render(view, A, build, mode) {
-  const s = stats(build, A.L),
+  const s = stats(build, A.L, A.optics),
     lay = layers(A),
     real = mode === 'real';
   const t = work.getContext('2d', {

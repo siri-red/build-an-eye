@@ -2,10 +2,11 @@ import { dragonfish as copy } from '../ui/copy.js';
 import { W, H, rng, circ, ell, glow, vgrad } from '../engine/rendering.js';
 export default {
   ...copy,
-  L: .05,
+  L: .0562,
+  optics: { fullOpening: true, crowding: 12.5, aperturePower: .58 },
   draw,
   w: {
-    bright: .4,
+    bright: .5,
     red: .3,
     sharp: .1,
     view: .1
