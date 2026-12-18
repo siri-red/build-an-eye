@@ -34,7 +34,7 @@ The longer a rod is, the more opsins it can fit in its outer segment. Opsins are
 
 ## descriptions.colorVision
 
-In vertebrates, color vision typically depends on how many classes of cone cells an organism has. Typically, **the more cone cell classes you have, the more colors you can detect**. Monochromats only see shades of gray while tetrachromats have the same color vision as trichromats (i.e. humans) and can also detect ultraviolet light. Some organisms have even more classes, and can see even more\!
+In vertebrates, color vision typically depends on how many classes of cone cells an organism has. Typically, **the more cone cell classes you have, the more colors you can detect**. Monochromats only see shades of gray while tetrachromats have the same color vision as trichromats (i.e. humans) and can also detect ultraviolet light. Some organisms have even more classes, and can see even more!
 
 ## descriptions.eyePosition
 
