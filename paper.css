@@ -1,0 +1,43 @@
+:root {
+  color-scheme:light;
+  --paper:#fff6df;
+  --action:#ffce65;
+  --edge:#873c13;
+  --text:#352414;
+  --face:Helvetica,Arial,sans-serif;
+  --bg:var(--paper);--card:var(--paper);--ink:var(--text);--mute:var(--text);
+  --line:var(--edge);--sup:var(--edge);--acc:var(--edge);
+}
+* {font-family:var(--face)!important;color:var(--text)!important}
+#home header {background:var(--paper);padding-bottom:12px}
+#home header p {opacity:1}
+h1,h2,h3 {letter-spacing:-.035em}
+.how li,.meter,.tip,.box[data-outcome] {border:0}
+.how li {padding:8px 16px 8px 0}
+.how li b {font-size:21px}
+button,summary,a {
+  background:var(--action)!important;border-color:var(--edge)!important;
+  transition:box-shadow .15s,transform .15s
+}
+summary {padding:6px 10px;border-radius:8px}
+#start,#next,.go {font-weight:bold;box-shadow:0 3px var(--edge);filter:none!important}
+button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--edge);text-decoration:underline;text-underline-offset:3px}
+button:enabled:hover,summary:hover {outline:2px solid var(--edge);outline-offset:2px}
+:is(button,input,summary,a):focus-visible {outline:3px solid var(--text)!important;outline-offset:4px!important}
+input[type=range] {background:transparent;cursor:pointer}
+input[type=range]:disabled,.seg button:disabled {opacity:1;cursor:default;background:var(--paper)!important;border-style:dashed}
+.bar,.row .t {background:var(--paper);border:1px solid var(--text)}
+.bar i,.row .t i {background:var(--text)}
+:root:not([data-preview]) :is(button,.card,summary,#view) {border-radius:4px}
+:root:not([data-preview]) button {border:2px solid var(--text);box-shadow:3px 3px var(--text)}
+
+/* Keep the outcome visible on both animal cards and score panels. */
+:root:not([data-preview]) [data-outcome="pass"] {--outcome:#147344}
+:root:not([data-preview]) [data-outcome="fail"] {--outcome:#b52c29}
+:root:not([data-preview]) :is(.card,.box)[data-outcome] {
+  border:6px solid var(--outcome)!important;
+}
+:root:not([data-preview]) :is(.outcome-mark,.outcome-label),
+:root:not([data-preview]) :is(.outcome-mark,.outcome-label) * {
+  color:var(--outcome)!important;
+}
