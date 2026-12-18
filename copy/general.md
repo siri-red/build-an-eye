@@ -42,7 +42,7 @@ Press Test my eye.
 
 ## home.steps.3.body
 
-You’ll get a score and learn how the real animal’s eye works.
+You’ll get a score and learn how the real animal’s eye works. If you fail, you'll get a hint on what you need to change. If you succeed, move on to the next animal.
 
 ## home.search
 
